@@ -1,0 +1,7 @@
+.git
+.github
+.vscode
+backend/venv
+backend/.env
+backend/db.sqlite3
+frontend/node_modules
