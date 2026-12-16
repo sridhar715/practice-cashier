@@ -4,3 +4,5 @@ django-cors-headers>=4.3
 PyMySQL>=1.1.1
 cryptography>=42.0
 tzdata
+gunicorn
+whitenoise
