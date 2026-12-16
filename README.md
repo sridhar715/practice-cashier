@@ -66,6 +66,35 @@ Vite forwards `/api` to Django on port 8000, so no extra setup is needed in deve
 Production: `npm run build`, serve `dist/`, and set `VITE_API_URL` (see `.env.example`).
 Set `VITE_STORE_NAME` to show your shop name on screen and receipt.
 
+## Vercel deployment
+
+The repository is configured to deploy the React frontend and Django API as one Vercel project.
+Import the repository in Vercel and keep the project root as this repository root.
+
+Add these Vercel Environment Variables:
+
+| Variable | Example / purpose |
+|---|---|
+| `DJANGO_SECRET_KEY` | A long random secret |
+| `DJANGO_DEBUG` | `0` |
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,.vercel.app` |
+| `CORS_ALLOWED_ORIGINS` | `https://your-project.vercel.app` |
+| `DB_ENGINE` | `mysql` |
+| `DB_NAME` | External MySQL database name |
+| `DB_USER` | External MySQL user |
+| `DB_PASSWORD` | External MySQL password |
+| `DB_HOST` | Public external MySQL host |
+| `DB_PORT` | `3306` |
+
+Local MySQL is not reachable from Vercel. Use an external MySQL provider that allows connections
+from Vercel. Run migrations against that database before the first deployment:
+
+```bash
+cd backend
+DB_ENGINE=mysql DB_NAME=... DB_USER=... DB_PASSWORD=... DB_HOST=... DB_PORT=3306 python manage.py migrate
+DB_ENGINE=mysql DB_NAME=... DB_USER=... DB_PASSWORD=... DB_HOST=... DB_PORT=3306 python manage.py seed_demo
+```
+
 ## How a day works
 
 1. Cashier signs in -> **Shift & cash** -> *Open shift* with the opening cash.
