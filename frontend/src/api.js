@@ -1,4 +1,4 @@
-const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/+$/, "");
 
 export const getToken = () => localStorage.getItem("cashier_token");
 
