@@ -30,6 +30,9 @@ function messageFrom(data, status) {
 
 export async function api(path, { method = "GET", body, params } = {}) {
   const url = new URL(BASE + path, window.location.origin);
+  console.log("DEBUG BASE:", BASE);
+console.log("DEBUG PATH:", path);
+console.log("DEBUG FINAL URL:", url.href);
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, value);
   });
